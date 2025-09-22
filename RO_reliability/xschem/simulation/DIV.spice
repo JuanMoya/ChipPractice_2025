@@ -1,0 +1,55 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/DIV.sch
+.subckt DIV VDD OUT IN VSS
+*.PININFO VSS:B IN:B VDD:B OUT:B
+x1 VDD A[0] A[0] net2 IN VSS FF
+* noconn #net2
+x2 VDD A[1] A[1] net3 A[0] VSS FF
+* noconn #net3
+x3[7] VDD OUT OUT net1[7] A[8] VSS FF
+x3[6] VDD A[8] A[8] net1[6] A[7] VSS FF
+x3[5] VDD A[7] A[7] net1[5] A[6] VSS FF
+x3[4] VDD A[6] A[6] net1[4] A[5] VSS FF
+x3[3] VDD A[5] A[5] net1[3] A[4] VSS FF
+x3[2] VDD A[4] A[4] net1[2] A[3] VSS FF
+x3[1] VDD A[3] A[3] net1[1] A[2] VSS FF
+x3[0] VDD A[2] A[2] net1[0] A[1] VSS FF
+* noconn #net1
+.ends
+
+* expanding   symbol:  FF.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/FF.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/FF.sch
+.subckt FF VDD D Q_N Q CLK GND
+*.PININFO GND:B CLK:B VDD:B Q:B Q_N:B D:B
+x1 CLKN VDD D net1 GND CLKP tgate_force
+x2 VDD net1 net2 GND inverter_RO_rel
+x11 VDD CLK CLKN GND inverter_RO_rel
+x5 CLKP VDD net3 net1 GND CLKN tgate_force
+x3 VDD net2 net3 GND inverter_RO_rel
+x4 CLKP VDD net2 net4 GND CLKN tgate_force
+x6 VDD net4 Q GND inverter_RO_rel
+x7 CLKN VDD Q_N net4 GND CLKP tgate_force
+x8 VDD Q Q_N GND inverter_RO_rel
+x9 VDD CLKN CLKP GND inverter_RO_rel
+.ends
+
+
+* expanding   symbol:  tgate_force.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force.sch
+.subckt tgate_force nclk VDD Vin Vout VSS clk
+*.PININFO nclk:B clk:B VDD:B VSS:B Vout:B Vin:B
+M1 Vout nclk Vin VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+M2 Vin clk Vout VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+.ends
+
+
+* expanding   symbol:  inverter_RO_rel.sym # of pins=4
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/inverter_RO_rel.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/inverter_RO_rel.sch
+.subckt inverter_RO_rel VDD Vin Vout VSS
+*.PININFO VDD:B VSS:B Vin:B Vout:B
+M1 Vout Vin VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M2 Vout Vin VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+.ends
+

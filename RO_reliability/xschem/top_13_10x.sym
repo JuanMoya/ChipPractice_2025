@@ -1,0 +1,45 @@
+v {xschem version=3.4.7 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 7 0 -130 0 -110 {}
+L 7 0 110 0 130 {}
+L 7 -150 -90 -130 -90 {}
+L 7 -150 -70 -130 -70 {}
+L 7 -150 -50 -130 -50 {}
+L 7 70 0 90 0 {}
+L 7 -150 10 -130 10 {}
+L 7 -150 30 -130 30 {}
+L 7 -150 50 -130 50 {}
+L 7 -150 70 -130 70 {}
+L 7 -150 90 -130 90 {}
+B 5 -2.5 -132.5 2.5 -127.5 {name=VDD dir=inout}
+B 5 -2.5 127.5 2.5 132.5 {name=VSS dir=inout}
+B 5 -152.5 -92.5 -147.5 -87.5 {name=n_RO_control dir=inout}
+B 5 -152.5 -72.5 -147.5 -67.5 {name=RO_control dir=inout}
+B 5 -152.5 -52.5 -147.5 -47.5 {name=DUT_gate dir=inout}
+B 5 87.5 -2.5 92.5 2.5 {name=OUT dir=inout}
+B 5 -152.5 7.5 -147.5 12.5 {name=DUT_Header dir=inout}
+B 5 -152.5 27.5 -147.5 32.5 {name=DUT_Footer dir=inout}
+B 5 -152.5 47.5 -147.5 52.5 {name=Drain_Force dir=inout}
+B 5 -152.5 67.5 -147.5 72.5 {name=Drain_Sense dir=inout}
+B 5 -152.5 87.5 -147.5 92.5 {name=extra_load dir=inout}
+P 4 5 70 -110 -130 -110 -130 110 70 110 70 -110 {}
+T {@symname} -53 -26 0 0 0.3 0.3 {}
+T {@name} -25 -42 0 0 0.2 0.2 {}
+T {VDD} 5 -104 0 1 0.2 0.2 {}
+T {VSS} -15 104 2 1 0.2 0.2 {}
+T {n_RO_control} -125 -94 0 0 0.2 0.2 {}
+T {RO_control} -125 -74 0 0 0.2 0.2 {}
+T {DUT_gate} -125 -54 0 0 0.2 0.2 {}
+T {OUT} 65 -4 0 1 0.2 0.2 {}
+T {DUT_Header} -125 6 0 0 0.2 0.2 {}
+T {DUT_Footer} -125 26 0 0 0.2 0.2 {}
+T {Drain_Force} -125 46 0 0 0.2 0.2 {}
+T {Drain_Sense} -125 66 0 0 0.2 0.2 {}
+T {extra_load} -125 86 0 0 0.2 0.2 {}

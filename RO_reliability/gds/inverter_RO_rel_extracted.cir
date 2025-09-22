@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 07/09/2025 01:13
+
+.SUBCKT inverter_RO_rel VSS Vout Vin VDD
+M$1 Vout Vin VDD VDD pfet_03v3 L=0.28U W=21.6U AS=14.04P AD=14.04P PS=48.4U
++ PD=48.4U
+M$5 Vout Vin VSS VSS nfet_03v3 L=0.28U W=8.8U AS=5.368P AD=5.368P PS=22.48U
++ PD=22.48U
+.ENDS inverter_RO_rel

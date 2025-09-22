@@ -1,0 +1,6 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/inverter_RO_rel.sch
+.subckt inverter_RO_rel VDD Vin Vout VSS
+*.PININFO VDD:B VSS:B Vin:B Vout:B
+M1 Vout Vin VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M2 Vout Vin VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+.ends

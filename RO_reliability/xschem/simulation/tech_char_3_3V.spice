@@ -1,0 +1,62 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tech_char_3_3V.sch
+**.subckt tech_char_3_3V
+V1 VSS GND 0
+V2 VDD VSS 3.3
+V3 Vin VSS PULSE(0 3.3 5n 1n 1n 5n 12n)
+XM5 net1 Vout VSS VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM6 net1 Vout VDD VDD pfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM1 Vout Vin VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM2 Vout Vin VDD VDD pfet_03v3 L=0.28u W={Wp} nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+**** begin user architecture code
+
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+
+
+*Parameters
+.options TEMP=50.0
+.param mc_mm_switch=0
+.param mc_pr_switch=1
+.param Wn=3u
+.param Wp=5.8u
+
+.control
+tran 0.01n 40n
+save all
+let VP = 3.3
+let per10 = VP*0.1
+let per50 = VP*0.5
+let per90 = VP*0.9
+meas tran t_rise_10 when Vout=per10 rise=2
+meas tran t_rise_90 when Vout=per90 rise=2
+meas tran t_fall_10 when Vout=per10 fall=2
+meas tran t_fall_90 when Vout=per90 fall=2
+print t_rise_10
+print t_rise_90
+print t_fall_10
+print t_fall_90
+
+let t_rise = t_rise_90 - t_rise_10
+let t_fall = t_fall_10 - t_fall_90
+
+print t_rise
+print t_fall
+echo tran measurements
+
+echo set filetype=ascii
+write results.txt v(Vin) v(Vout) time
+
+plot v(Vin)+2 v(Vout)
+.endc
+.end
+
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end

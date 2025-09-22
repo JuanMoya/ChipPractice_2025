@@ -1,0 +1,31 @@
+Flattening unmatched subcell tristate_inv in circuit rovcel3 (1)(1 instance)
+Flattening unmatched subcell tgate in circuit rovcel3 (1)(2 instances)
+
+Subcircuit summary:
+Circuit 1: rovcel3                         |Circuit 2: rovcel3                         
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (4)                              |pfet_03v3 (24->4)                          
+nfet_03v3 (4)                              |nfet_03v3 (24->4)                          
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: rovcel3                         |Circuit 2: rovcel3                         
+-------------------------------------------|-------------------------------------------
+Vout                                       |Vout                                       
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+n_RO_control                               |n_RO_control                               
+RO_control                                 |RO_control                                 
+Vin                                        |Vin                                        
+DUT_gate                                   |DUT_gate                                   
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes rovcel3 and rovcel3 are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -1,0 +1,179 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/top_13_10x.sch
+.subckt top_13_10x VDD VSS n_RO_control RO_control DUT_gate OUT DUT_Header DUT_Footer Drain_Force Drain_Sense extra_load
+*.PININFO VDD:B VSS:B n_RO_control:B RO_control:B DUT_gate:B extra_load:B DUT_Header:B DUT_Footer:B Drain_Force:B Drain_Sense:B
+*+ OUT:B
+x2 VDD OUT net1 VSS DIV
+x1 VDD VSS n_RO_control RO_control DUT_gate net1 DUT_Header DUT_Footer Drain_Force Drain_Sense extra_load top_RO_core_13_10x
+.ends
+
+* expanding   symbol:  DIV.sym # of pins=4
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/DIV.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/DIV.sch
+.subckt DIV VDD OUT IN VSS
+*.PININFO VSS:B IN:B VDD:B OUT:B
+x1 VDD A[0] A[0] net2 IN VSS FF
+* noconn #net2
+x2 VDD A[1] A[1] net3 A[0] VSS FF
+* noconn #net3
+x3[7] VDD OUT OUT net1[7] A[8] VSS FF
+x3[6] VDD A[8] A[8] net1[6] A[7] VSS FF
+x3[5] VDD A[7] A[7] net1[5] A[6] VSS FF
+x3[4] VDD A[6] A[6] net1[4] A[5] VSS FF
+x3[3] VDD A[5] A[5] net1[3] A[4] VSS FF
+x3[2] VDD A[4] A[4] net1[2] A[3] VSS FF
+x3[1] VDD A[3] A[3] net1[1] A[2] VSS FF
+x3[0] VDD A[2] A[2] net1[0] A[1] VSS FF
+* noconn #net1
+.ends
+
+
+* expanding   symbol:  top_RO_core_13_10x.sym # of pins=11
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/top_RO_core_13_10x.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/top_RO_core_13_10x.sch
+.subckt top_RO_core_13_10x VDD VSS n_RO_control RO_control DUT_gate Vout DUT_Header DUT_Footer Drain_Force Drain_Sense extra_load
+*.PININFO VDD:B VSS:B n_RO_control:B RO_control:B DUT_gate:B extra_load:B DUT_Header:B DUT_Footer:B Drain_Force:B Drain_Sense:B
+*+ Vout:B
+x4 VDD VSS A[9] A[8] rovcel2
+x3 DUT_Header DUT_Footer Drain_Force Drain_Sense RO_control n_RO_control VDD VSS A_10 extra_load rovcel1_10
+x1 VDD VSS A[9] n_RO_control A_10 RO_control DUT_gate rovcel3
+x2 VDD VSS extra_load n_RO_control A_12 rovcel4
+x5 VDD VSS Vout A_12 rovcel2
+x6[1] VDD VSS A[8] A[7] rovcel2
+x6[2] VDD VSS A[7] A[6] rovcel2
+x6[3] VDD VSS A[6] A[5] rovcel2
+x6[4] VDD VSS A[5] A[4] rovcel2
+x6[5] VDD VSS A[4] A[3] rovcel2
+x6[6] VDD VSS A[3] A[2] rovcel2
+x6[7] VDD VSS A[2] A[1] rovcel2
+x6[8] VDD VSS A[1] Vout rovcel2
+.ends
+
+
+* expanding   symbol:  FF.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/FF.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/FF.sch
+.subckt FF VDD D Q_N Q CLK GND
+*.PININFO GND:B CLK:B VDD:B Q:B Q_N:B D:B
+x1 CLKN VDD D net1 GND CLKP tgate_force
+x2 VDD net1 net2 GND inverter_RO_rel
+x11 VDD CLK CLKN GND inverter_RO_rel
+x5 CLKP VDD net3 net1 GND CLKN tgate_force
+x3 VDD net2 net3 GND inverter_RO_rel
+x4 CLKP VDD net2 net4 GND CLKN tgate_force
+x6 VDD net4 Q GND inverter_RO_rel
+x7 CLKN VDD Q_N net4 GND CLKP tgate_force
+x8 VDD Q Q_N GND inverter_RO_rel
+x9 VDD CLKN CLKP GND inverter_RO_rel
+.ends
+
+
+* expanding   symbol:  rovcel2.sym # of pins=4
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel2.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel2.sch
+.subckt rovcel2 VDD VSS Vout Vin
+*.PININFO VDD:B VSS:B Vin:B Vout:B
+* noconn #net1
+* noconn #net2
+x5 VDD Vin Vout VSS inverter_RO_rel
+x1 VDD VDD Vout net2 VSS VSS tgate
+x3 VDD VDD Vout net1 VSS VSS tgate
+.ends
+
+
+* expanding   symbol:  rovcel1_10.sym # of pins=10
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel1_10.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel1_10.sch
+.subckt rovcel1_10 DUT_Header DUT_Footer Drain_Force Drain_Sense RO_control n_RO_control VDD VSS Vin Vout
+*.PININFO VDD:B VSS:B Vin:B DUT_Header:B DUT_Footer:B Drain_Force:B Vout:B Drain_Sense:B RO_control:B n_RO_control:B
+x1 VDD VSS Vin DUT_Header DUT_Footer Vout tristate_inv
+x2 RO_control VDD Vout Drain_Sense VSS n_RO_control tgate
+x3 RO_control VDD Vout Drain_Force VSS n_RO_control tgate_force10
+.ends
+
+
+* expanding   symbol:  rovcel3.sym # of pins=7
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel3.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel3.sch
+.subckt rovcel3 VDD VSS Vin n_RO_control Vout RO_control DUT_gate
+*.PININFO VDD:B VSS:B Vin:B n_RO_control:B RO_control:B DUT_gate:B Vout:B
+* noconn #net1
+x4 VDD VSS Vin n_RO_control RO_control Vout tristate_inv
+x1 RO_control VDD Vout net1 VSS n_RO_control tgate
+x5 RO_control VDD Vout DUT_gate VSS n_RO_control tgate
+.ends
+
+
+* expanding   symbol:  rovcel4.sym # of pins=5
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel4.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/rovcel4.sch
+.subckt rovcel4 VDD VSS Vin n_RO_control Vout
+*.PININFO VDD:B VSS:B Vin:B n_RO_control:B Vout:B
+* noconn #net1
+x4 n_RO_control VDD VSS Vin Vout inv1
+x1 VDD VDD Vout VSS VSS VSS tgate
+x5 VDD VDD Vout net1 VSS VSS tgate
+.ends
+
+
+* expanding   symbol:  tgate_force.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force.sch
+.subckt tgate_force nclk VDD Vin Vout VSS clk
+*.PININFO nclk:B clk:B VDD:B VSS:B Vout:B Vin:B
+M1 Vout nclk Vin VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+M2 Vin clk Vout VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+.ends
+
+
+* expanding   symbol:  inverter_RO_rel.sym # of pins=4
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/inverter_RO_rel.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/inverter_RO_rel.sch
+.subckt inverter_RO_rel VDD Vin Vout VSS
+*.PININFO VDD:B VSS:B Vin:B Vout:B
+M1 Vout Vin VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M2 Vout Vin VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+.ends
+
+
+* expanding   symbol:  tgate.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate.sch
+.subckt tgate nclk VDD Vin Vout VSS clk
+*.PININFO nclk:B clk:B VDD:B VSS:B Vout:B Vin:B
+M3 Vout nclk Vin VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+M4 Vin clk Vout VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+.ends
+
+
+* expanding   symbol:  tristate_inv.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/tristate_inv.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tristate_inv.sch
+.subckt tristate_inv VDD VSS Vin Vup Vdn Vout
+*.PININFO VDD:B VSS:B Vin:B Vout:B Vup:B Vdn:B
+M3 net2 Vdn VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=12
+M4 Vout Vin net2 VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M7 Vout Vin net1 VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+M8 net1 Vup VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=12
+.ends
+
+
+* expanding   symbol:  tgate_force10.sym # of pins=6
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force10.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force10.sch
+.subckt tgate_force10 nclk VDD Vin Vout VSS clk
+*.PININFO nclk:B clk:B VDD:B VSS:B Vout:B Vin:B
+M1 Vin clk Vout VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=40
+M2 Vout nclk Vin VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=40
+.ends
+
+
+* expanding   symbol:  inv1.sym # of pins=5
+** sym_path: /foss/designs/ChipPractice/RO_reliability/xschem/inv1.sym
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/inv1.sch
+.subckt inv1 n_RO_control VDD VSS Vin Vout
+*.PININFO VDD:B VSS:B Vin:B Vout:B n_RO_control:B
+M1 Vout Vin VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M3 net1 n_RO_control VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=12
+M2 Vout Vin net1 VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+.ends
+

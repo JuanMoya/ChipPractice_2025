@@ -1,0 +1,8 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tristate_inv.sch
+.subckt tristate_inv VDD VSS Vin Vup Vdn Vout
+*.PININFO VDD:B VSS:B Vin:B Vout:B Vup:B Vdn:B
+M3 net2 Vdn VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=12
+M4 Vout Vin net2 VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M7 Vout Vin net1 VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+M8 net1 Vup VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=12
+.ends

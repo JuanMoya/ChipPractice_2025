@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 18/09/2025 18:58
+
+.SUBCKT tgate_force10 VSS Vin Vout VDD
+M$1 Vout \$48 Vin VDD pfet_03v3 L=0.28U W=216U AS=140.4P AD=140.4P PS=484U
++ PD=484U
+M$41 Vout \$7 Vin VSS nfet_03v3 L=0.28U W=88U AS=53.68P AD=53.68P PS=224.8U
++ PD=224.8U
+.ENDS tgate_force10

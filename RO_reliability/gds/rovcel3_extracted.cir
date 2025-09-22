@@ -1,0 +1,20 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/09/2025 22:19
+
+.SUBCKT rovcel3 VSS n_RO_control Vout DUT_gate Vin RO_control VDD
+M$1 \$40 n_RO_control VDD VDD pfet_03v3 L=0.28U W=64.8U AS=42.12P AD=42.12P
++ PS=145.2U PD=145.2U
+M$13 Vout Vin \$40 VDD pfet_03v3 L=0.28U W=21.6U AS=14.04P AD=14.04P PS=48.4U
++ PD=48.4U
+M$17 DUT_gate RO_control Vout VDD pfet_03v3 L=0.28U W=21.6U AS=14.04P AD=14.04P
++ PS=48.4U PD=48.4U
+M$21 \$10 RO_control Vout VDD pfet_03v3 L=0.28U W=21.6U AS=14.04P AD=14.04P
++ PS=48.4U PD=48.4U
+M$25 \$7 RO_control VSS VSS nfet_03v3 L=0.28U W=26.4U AS=16.104P AD=16.104P
++ PS=67.44U PD=67.44U
+M$37 Vout Vin \$7 VSS nfet_03v3 L=0.28U W=8.8U AS=5.368P AD=5.368P PS=22.48U
++ PD=22.48U
+M$41 DUT_gate n_RO_control Vout VSS nfet_03v3 L=0.28U W=8.8U AS=5.368P
++ AD=5.368P PS=22.48U PD=22.48U
+M$45 \$10 n_RO_control Vout VSS nfet_03v3 L=0.28U W=8.8U AS=5.368P AD=5.368P
++ PS=22.48U PD=22.48U
+.ENDS rovcel3

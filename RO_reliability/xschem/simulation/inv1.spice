@@ -1,0 +1,7 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/inv1.sch
+.subckt inv1 n_RO_control VDD VSS Vin Vout
+*.PININFO VDD:B VSS:B Vin:B Vout:B n_RO_control:B
+M1 Vout Vin VSS VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+M3 net1 n_RO_control VDD VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=12
+M2 Vout Vin net1 VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+.ends

@@ -1,0 +1,12 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 07/09/2025 03:13
+
+.SUBCKT tristate_inv VSS Vout Vup Vdn VDD Vin
+M$1 \$24 Vup VDD VDD pfet_03v3 L=0.28U W=64.8U AS=42.12P AD=42.12P PS=145.2U
++ PD=145.2U
+M$13 Vout Vin \$24 VDD pfet_03v3 L=0.28U W=21.6U AS=14.04P AD=14.04P PS=48.4U
++ PD=48.4U
+M$17 \$2 Vdn VSS VSS nfet_03v3 L=0.28U W=26.4U AS=16.104P AD=16.104P PS=67.44U
++ PD=67.44U
+M$29 Vout Vin \$2 VSS nfet_03v3 L=0.28U W=8.8U AS=5.368P AD=5.368P PS=22.48U
++ PD=22.48U
+.ENDS tristate_inv

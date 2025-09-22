@@ -1,0 +1,6 @@
+** sch_path: /foss/designs/ChipPractice/RO_reliability/xschem/tgate_force.sch
+.subckt tgate_force nclk VDD Vin Vout VSS clk
+*.PININFO nclk:B clk:B VDD:B VSS:B Vout:B Vin:B
+M1 Vout nclk Vin VDD pfet_03v3 L=0.28u W=5.4u nf=1 m=4
+M2 Vin clk Vout VSS nfet_03v3 L=0.28u W=2.2u nf=1 m=4
+.ends

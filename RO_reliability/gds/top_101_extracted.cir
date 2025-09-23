@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 23/09/2025 03:43
+* Extracted by KLayout with GF180MCU LVS runset on : 23/09/2025 21:35
 
 .SUBCKT top_101 n_RO_control RO_control VSS DUT_gate extra_load Drain_Sense
 + Drain_Force IN|Vout DUT_Header DUT_Footer VDD OUT

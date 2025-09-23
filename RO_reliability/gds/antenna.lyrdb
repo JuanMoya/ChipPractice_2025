@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <report-database>
  <description>GF180 ANTENNA DRC Run Report at</description>
- <original-file>/foss/designs/ChipPractice/RO_reliability/gds/top_101.gds</original-file>
+ <original-file>/foss/designs/ChipPractice/RO_reliability/gds/top_101_10x.gds</original-file>
  <generator>drc: script='/foss/pdks/gf180mcuD/libs.tech/klayout/macros/gf180mcu_drc.lydrc'</generator>
- <top-cell>top_101</top-cell>
+ <top-cell>top_101_10x</top-cell>
  <tags>
  </tags>
  <categories>
@@ -139,7 +139,7 @@
  </categories>
  <cells>
   <cell>
-   <name>top_101</name>
+   <name>top_101_10x</name>
    <variant/>
    <layout-name/>
    <references>
